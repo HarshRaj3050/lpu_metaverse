@@ -4,6 +4,7 @@ import Menu from "../components/Menu";
 import homeVideo from "../assets/homeVideo.mp4";
 import HeroAbout from "../components/HeroAbout";
 import Shuffle from "../components/animation/Shuffle";
+import FlyingButton from "../components/home/FlyingButton";
 
 const Home = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -44,11 +45,41 @@ const Home = () => {
               loopDelay={5}
             />
           </h1>
-          <Link to="/signup" className="bg-amber-200 border-2 border-white px-5 py-1 rounded-lg font-semibold" >Enter the Virtual World</Link>
+        </div>
+
+        <div className="absolute  bottom-0 w-full h-60">
+          <div className="z-100" style={{ position: "relative", height: 100 }}>
+            <Link to="/signup">
+              <FlyingButton
+                theme="dark"
+                size="large"
+                altitude={1000}
+                hoverTime={5.4}
+                jets={3}
+                thrusters
+                trigger="hover"
+                carryCursor
+                smoke={1}
+                turbulence={1}
+                wobble={1}
+                ramp={false}
+                thrustColor="#8ec5ff"
+                smokeColor="#fff"
+                onClick={() => console.log("Enter the Virtual World")}
+              >
+                Enter the Virtual World
+              </FlyingButton>
+            </Link>
+          </div>
         </div>
       </div>
 
+      {/* about */}
       <HeroAbout />
+
+      {/*nothing */}
+
+      <div className="h-dvh w-dvw bg-amber-600"></div>
     </div>
   );
 };
