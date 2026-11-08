@@ -5,6 +5,7 @@ import homeVideo from "../assets/homeVideo.mp4";
 import HeroAbout from "../components/HeroAbout";
 import Shuffle from "../components/animation/Shuffle";
 import FlyingButton from "../components/home/FlyingButton";
+import Metaverse from "../components/home/Metaverse";
 
 const Home = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -79,7 +80,7 @@ const Home = () => {
 
       {/*nothing */}
 
-      <div className="h-dvh w-dvw bg-amber-600"></div>
+      <Metaverse></Metaverse>
     </div>
   );
 };

@@ -7,7 +7,7 @@ const Purpose = () => {
       <div>
         <div style={{ width: "100%", height: "180px", position: "relative" }}>
           <TechText
-            text="Purpose to built Metavarse"
+            text="Purpose to built Metaverse"
             className="text-white mt-10"
             fontWeight={600}
             fontSize={150}
