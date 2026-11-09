@@ -3,7 +3,6 @@ import { Experience } from "../../components/Experience";
 import { SocketManager } from "../../components/SocketManager";
 import { ChatBox } from "../../components/ChatBox";
 import { OnlinePlayersList } from "../../components/OnlinePlayersList";
-import { VoiceChat } from "../../components/VoiceChat";
 import { ControlsHUD } from "../../components/ControlsHUD";
 import { useState, useEffect } from "react";
 
@@ -83,15 +82,18 @@ function MetaVerse() {
 
   return (
     <>
+      <Canvas
+        className="fixed inset-0 z-0"
+        shadows
+        camera={{ position: [8, 8, 8], fov: 30 }}
+      >
+        <color attach="background" args={["#ececec"]} />
+        <Experience />
+      </Canvas>
       <SocketManager />
       <OnlinePlayersList />
       <ControlsHUD />
       <ChatBox />
-      <VoiceChat />
-      <Canvas shadows camera={{ position: [8, 8, 8], fov: 30 }}>
-        <color attach="background" args={["#ececec"]} />
-        <Experience />
-      </Canvas>
     </>
   );
 }

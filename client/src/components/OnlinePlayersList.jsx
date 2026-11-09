@@ -86,11 +86,8 @@ export const OnlinePlayersList = () => {
               </span>
 
               <span
-                className="text-[11px] font-bold text-white px-[10px] py-[1px] rounded-full min-w-[24px] text-center"
-                style={{
-                  background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
-                  boxShadow: "0 2px 8px rgba(99,102,241,0.4)",
-                }}
+                className="text-[11px] font-bold text-white px-2.5 py-px border-2 rounded-full min-w-6 text-center"
+
               >
                 {characters.length}
               </span>
@@ -144,11 +141,11 @@ export const OnlinePlayersList = () => {
                     {/* Info */}
                     <div className="flex flex-col min-w-0">
                       <span
-                        className={`text-[13px] font-semibold truncate ${isCurrentUser ? "text-violet-400" : "text-white/[0.88]"}`}
+                        className={`text-[13px] font-semibold truncate ${isCurrentUser ? "text-violet-200" : "text-white/[0.88]"}`}
                       >
                         {displayName}
                         {isCurrentUser && (
-                          <span className="text-[10px] font-medium text-violet-400/80 tracking-[0.5px] ml-1">
+                          <span className="text-[10px] font-medium text-violet-200/80 tracking-[0.5px] ml-1">
                             (You)
                           </span>
                         )}

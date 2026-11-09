@@ -21,15 +21,15 @@ const CLASSES = {
 };
 const STEPS = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
 const DEFAULT_ITEMS = [
-  { image: 'https://picsum.photos/seed/1/800/600', text: 'Bridge' },
-  { image: 'https://picsum.photos/seed/2/800/600', text: 'Desk Setup' },
-  { image: 'https://picsum.photos/seed/3/800/600', text: 'Waterfall' },
-  { image: 'https://picsum.photos/seed/4/800/600', text: 'Strawberries' },
-  { image: 'https://picsum.photos/seed/5/800/600', text: 'Deep Diving' },
-  { image: 'https://picsum.photos/seed/16/800/600', text: 'Train Track' },
+  { image: 'https://images.pexels.com/photos/7562136/pexels-photo-7562136.jpeg', text: 'VR Mode' },
+  { image: 'https://images.pexels.com/photos/3184436/pexels-photo-3184436.jpeg', text: 'Connections' },
+  { image: 'https://images.pexels.com/photos/40286202/pexels-photo-40286202.jpeg', text: 'Friends' },
+  { image: 'https://images.pexels.com/photos/27726018/pexels-photo-27726018.jpeg', text: 'Save Time' },
+  { image: 'https://images.pexels.com/photos/2495276/pexels-photo-2495276.jpeg', text: 'Hangout' },
+  { image: 'https://images.pexels.com/photos/28079798/pexels-photo-28079798.jpeg', text: 'Social Spaces' },
   { image: 'https://picsum.photos/seed/17/800/600', text: 'Santorini' },
-  { image: 'https://picsum.photos/seed/8/800/600', text: 'Blurry Lights' },
-  { image: 'https://picsum.photos/seed/9/800/600', text: 'New York' },
+  { image: 'https://images.pexels.com/photos/12960383/pexels-photo-12960383.jpeg', text: 'Metaverse' },
+  { image: 'https://images.pexels.com/photos/3184185/pexels-photo-3184185.jpeg', text: 'Network' },
   { image: 'https://picsum.photos/seed/10/800/600', text: 'Good Boy' },
   { image: 'https://picsum.photos/seed/21/800/600', text: 'Coastline' },
   { image: 'https://picsum.photos/seed/12/800/600', text: 'Palm Trees' }

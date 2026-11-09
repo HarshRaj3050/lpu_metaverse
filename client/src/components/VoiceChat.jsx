@@ -52,7 +52,7 @@ async function fetchAgoraToken(channelName, uid) {
 }
 
 // ── Main component ───────────────────────────────────────────
-export const VoiceChat = () => {
+export const VoiceChat = ({ embedded = false, visible = true }) => {
   const [currentUsername] = useAtom(currentUserAtom);
   const [inMetaverse] = useAtom(inMetaverseAtom);
   const [characters] = useAtom(charactersAtom);
@@ -74,7 +74,7 @@ export const VoiceChat = () => {
   const [error, setError] = useState(null);
 
   // Panel open/close
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(embedded);
 
   // Refs
   const micTrackRef = useRef(null);
@@ -272,11 +272,16 @@ export const VoiceChat = () => {
 
       {/* ── Panel ─────────────────────────────────── */}
       <div
-        className="vc-panel fixed bottom-5 left-5 z-[1000] min-w-[240px] max-w-[300px]"
-        style={{ pointerEvents: "auto" }}
+        className={embedded
+          ? `flex h-full min-h-0 w-full flex-col ${visible ? "" : "hidden"}`
+          : "vc-panel fixed bottom-5 left-5 z-[1000] min-w-[240px] max-w-[300px]"}
+        style={{
+          display: embedded && !visible ? "none" : undefined,
+          pointerEvents: visible ? "auto" : "none",
+        }}
       >
         <div
-          className="rounded-2xl overflow-hidden border border-white/[0.08]"
+          className={`overflow-hidden border border-white/[0.08] ${embedded ? "flex h-full min-h-0 flex-col rounded-none border-0" : "rounded-2xl"}`}
           style={{
             background:
               "linear-gradient(135deg, rgba(15,15,30,0.9), rgba(25,25,50,0.85))",
@@ -287,49 +292,50 @@ export const VoiceChat = () => {
           }}
         >
           {/* Header */}
-          <div
-            onClick={() => setIsOpen(!isOpen)}
-            className="flex items-center justify-between px-4 py-[9px] cursor-pointer select-none transition-colors duration-200 hover:brightness-125"
-            style={{ background: "rgba(0,0,0,1)" }}
-          >
-            <div className="flex items-center gap-2.5">
-              {/* Mic icon */}
-              <span className="text-lg">
-                {isJoined ? (isMuted ? "🔇" : "🎙️") : "🔈"}
-              </span>
-              <span className="text-[13px] font-semibold text-white/90 tracking-[0.4px] uppercase">
-                Voice
-              </span>
-              {isJoined && (
-                <span
-                  className="text-[11px] font-bold text-white px-2.5 py-[2px] rounded-full"
-                  style={{
-                    background: "linear-gradient(135deg, #22c55e, #16a34a)",
-                    boxShadow: "0 2px 8px rgba(34,197,94,0.4)",
-                  }}
-                >
-                  {totalUsers}
-                </span>
-              )}
-            </div>
-            <span
-              className="text-white/50 text-[14px] transition-transform duration-300 inline-block"
-              style={{
-                transform: isOpen ? "rotate(0deg)" : "rotate(-90deg)",
-              }}
+          {!embedded && (
+            <div
+              onClick={() => setIsOpen(!isOpen)}
+              className="flex cursor-pointer select-none items-center justify-between px-4 py-[9px] transition-colors duration-200 hover:brightness-125"
+              style={{ background: "rgba(0,0,0,1)" }}
             >
-              ▼
-            </span>
-          </div>
+              <div className="flex items-center gap-2.5">
+                <span className="text-lg">
+                  {isJoined ? (isMuted ? "🔇" : "🎙️") : "🔈"}
+                </span>
+                <span className="text-[13px] font-semibold uppercase tracking-[0.4px] text-white/90">
+                  Voice
+                </span>
+                {isJoined && (
+                  <span
+                    className="rounded-full px-2.5 py-[2px] text-[11px] font-bold text-white"
+                    style={{
+                      background: "linear-gradient(135deg, #22c55e, #16a34a)",
+                      boxShadow: "0 2px 8px rgba(34,197,94,0.4)",
+                    }}
+                  >
+                    {totalUsers}
+                  </span>
+                )}
+              </div>
+              <span
+                className="inline-block text-[14px] text-white/50 transition-transform duration-300"
+                style={{
+                  transform: isOpen ? "rotate(0deg)" : "rotate(-90deg)",
+                }}
+              >
+                ▼
+              </span>
+            </div>
+          )}
 
           {/* Body */}
           <div
-            className="transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] overflow-hidden"
+            className={`overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${embedded ? "min-h-0 flex-1" : ""}`}
             style={{
-              maxHeight: isOpen ? "400px" : "0px",
+              maxHeight: embedded || isOpen ? (embedded ? "none" : "400px") : "0px",
             }}
           >
-            <div className="p-4 flex flex-col gap-3">
+            <div className={`flex flex-col gap-3 p-4 ${embedded ? "h-full min-h-0" : ""}`}>
               {/* Error */}
               {error && (
                 <div
@@ -401,7 +407,7 @@ export const VoiceChat = () => {
 
               {/* ── Connected users list ──────────── */}
               {isJoined && (
-                <div className="vc-list flex flex-col gap-1.5 max-h-[200px] overflow-y-auto">
+                <div className={`vc-list flex flex-col gap-1.5 overflow-y-auto ${embedded ? "min-h-0 flex-1" : "max-h-[200px]"}`}>
                   {/* Local user (you) */}
                   <div
                     className={`flex items-center gap-2.5 px-3 py-2 rounded-xl transition-colors duration-200 ${speakingUsers.has("local") ? "vc-speaking" : ""
@@ -426,9 +432,9 @@ export const VoiceChat = () => {
                       {(currentUsername || "U").charAt(0).toUpperCase()}
                     </div>
                     <div className="flex flex-col min-w-0">
-                      <span className="text-[12px] font-semibold text-violet-400 truncate">
+                      <span className="text-[12px] font-semibold text-violet-200 truncate">
                         {currentUsername || "You"}
-                        <span className="text-[10px] text-violet-400/60 ml-1">
+                        <span className="text-[10px] text-violet-200/60 ml-1">
                           (You)
                         </span>
                       </span>
