@@ -60,7 +60,7 @@ export const ChatBox = () => {
       {!isOpen && (
         <button
           type="button"
-          className="fixed bottom-5 right-5 z-[1101] flex h-14 w-14 items-center justify-center rounded-full bg-black text-white shadow-lg transition-transform hover:scale-105"
+          className="fixed bottom-5 right-5 z-1101 flex h-14 w-14 items-center justify-center rounded-full bg-black text-white shadow-lg transition-transform hover:scale-105"
           onClick={() => {
             setActivePage("home");
             setIsOpen(true);
@@ -83,7 +83,7 @@ export const ChatBox = () => {
       )}
 
       <div
-        className={`fixed inset-0 z-[1100] flex items-center w-full justify-end pr-[8vw] transition-colors duration-500 ${
+        className={`fixed inset-0 z-1100 flex items-center w-full justify-end pr-[8vw] transition-colors duration-500 ${
           isOpen ? "bg-black/20" : "bg-transparent"
         }`}
         style={{ pointerEvents: isOpen ? "auto" : "none" }}
@@ -96,7 +96,7 @@ export const ChatBox = () => {
             transform: isOpen ? "translateY(0)" : "translateY(110%)",
           }}
         >
-          <div className="flex h-full w-full min-h-0 flex-col bg-gradient-to-b from-slate-50 to-slate-200 text-slate-900">
+          <div className="flex h-full w-full min-h-0 flex-col bg-linear-to-b from-slate-50 to-slate-200 text-slate-900">
             <header
               className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-white/95 px-3 pb-3 pt-[3%]"
             >
@@ -183,7 +183,7 @@ export const ChatBox = () => {
                       return (
                         <div
                           key={index}
-                          className={`flex max-w-[85%] flex-col gap-0.5 break-words rounded-lg px-3 py-2
+                          className={`flex max-w-[85%] flex-col gap-0.5 wrap-break-word rounded-lg px-3 py-2
                             ${isOwn
                               ? "self-end bg-[rgb(102,102,255)] text-white"
                               : "self-start border border-[#ddd] bg-white text-[#333]"
