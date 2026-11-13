@@ -352,6 +352,8 @@ export default function HalftoneWordmarkFooter({
     >
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 w-full h-full block max-w-none" />
       <span className="absolute w-[1px] h-[1px] overflow-hidden [clip-path:inset(50%)] whitespace-nowrap">{wordmark}</span>
+
+      <div className="absolute top-30 border-2 rounded-full w-full h-40 "></div>
       
       {/* Top Section */}
       <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-6 px-5 sm:px-11 pt-[clamp(22px,3.4vw,40px)] [font-family:var(--hwf-mono)] text-[10.5px] tracking-[.18em] uppercase leading-[1.75]" style={{ "--hwf-mono": monoFamily }}>
