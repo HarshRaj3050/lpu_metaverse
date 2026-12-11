@@ -4,7 +4,6 @@ import { BrowserRouter, Routes, Route, useNavigate, useLocation } from "react-ro
 import Home from "./pages/Home";
 import Login from './pages/auth/Login';
 import Signup from './pages/auth/Signup'
-import VerifyEmail from "./pages/auth/VerifyEmail";
 import MetaVerse from "./pages/metavese/MetaVerse";
 
 // Redirects to "/" only on actual browser refresh (F5 / Ctrl+R)
@@ -33,7 +32,6 @@ const App = () => {
         <Route path="/" element={<Home />} />
         <Route path="/metaverse" element={<MetaVerse />} />
         <Route path='/signup' element={<Signup/>} />
-        <Route path='/verify-email' element={<VerifyEmail/>} />
         <Route path='/login' element={<Login/>} />
       
       </Routes>

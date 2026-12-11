@@ -1,9 +1,6 @@
 const userModel = require('../models/user.model');
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken');
-const sendEmail = require('../services/email.service');
-const emailService = require("../utils/otp.utils");
-const otpModel = require('../models/otp.model');
 
 
 async function userRegister(req, res) {
@@ -21,30 +18,6 @@ async function userRegister(req, res) {
         });
 
         if (isUserExist) {
-            if (!isUserExist.verified) {
-                const otp = emailService.generateOtp();
-                const html = emailService.getOtpHtml(otp);
-                const otpHash = bcrypt.hashSync(otp, 10);
-                
-                await otpModel.deleteMany({ email });
-                await otpModel.create({
-                    email,
-                    user: isUserExist._id,
-                    otpHash
-                });
-
-                await sendEmail(email, 'OTP Verification', `Your OTP Code is ${otp}`, html);
-
-                return res.status(200).json({
-                    message: 'User registered successfully',
-                    user: {
-                        id: isUserExist._id,
-                        username: isUserExist.username,
-                        email: isUserExist.email,
-                        verified: isUserExist.verified
-                    }
-                });
-            }
             return res.status(409).json({ message: 'User already exists' });
         }
 
@@ -53,20 +26,9 @@ async function userRegister(req, res) {
         const user = await userModel.create({
             username,
             email,
-            password: hashPass
+            password: hashPass,
+            verified: true
         });
-
-        const otp = emailService.generateOtp();
-        const html = emailService.getOtpHtml(otp);
-
-        const otpHash = bcrypt.hashSync(otp, 10);
-        await otpModel.create({
-            email,
-            user: user._id,
-            otpHash
-        });
-
-        await sendEmail(email, 'OTP Verification', `Your OTP Code is ${otp}`, html);
 
         res.status(201).json({
             message: 'User registered successfully',
@@ -82,48 +44,6 @@ async function userRegister(req, res) {
         res.status(500).json({ message: 'Internal server error during registration', error: error.message });
     }
 }
-
-
-async function verifyEmail(req, res) {
-    try {
-        const { otp, email } = req.body;
-
-        if (!otp || !email) {
-            return res.status(400).json({ message: 'OTP and email are required' });
-        }
-
-        const otpDoc = await otpModel.findOne({ email }).sort({ createdAt: -1 });
-
-        if (!otpDoc) {
-            return res.status(400).json({ message: 'Invalid or expired OTP' });
-        }
-
-        const match = await bcrypt.compare(otp, otpDoc.otpHash);
-        if (!match) {
-            return res.status(400).json({ message: 'Invalid OTP' });
-        }
-
-        const user = await userModel.findByIdAndUpdate(otpDoc.user, { verified: true }, { new: true });
-
-        await otpModel.deleteMany({ user: otpDoc.user });
-
-        const userId = user._id;
-        
-
-        return res.status(200).json({
-            message: 'Email verified successfully',
-            user: {
-                username: user.username,
-                email: user.email,
-                verified: user.verified
-            },
-        });
-    } catch (error) {
-        console.error("Verify Email Error:", error);
-        res.status(500).json({ message: 'Internal server error during email verification', error: error.message });
-    }
-}
-
 
 async function userLogin(req, res) {
     try {
@@ -142,10 +62,6 @@ async function userLogin(req, res) {
         const isValid = await bcrypt.compare(password, user.password);
         if (!isValid) {
             return res.status(401).json({ message: 'Invalid credentials' });
-        }
-
-        if (!user.verified) {
-            return res.status(403).json({ message: 'Email not verified' });
         }
 
         const token = jwt.sign(
@@ -179,43 +95,4 @@ async function logoutUser(req, res) {
     res.clearCookie('token');
     res.status(200).json({ message: "user logged out successfully" })
 }
-
-async function resendVerificationEmail(req, res) {
-    try {
-        const { email } = req.body;
-
-        if (!email) {
-            return res.status(400).json({ message: 'Email is required' });
-        }
-
-        const user = await userModel.findOne({ email });
-
-        if (!user) {
-            return res.status(404).json({ message: 'User not found' });
-        }
-
-        if (user.verified) {
-            return res.status(400).json({ message: 'Email already verified' });
-        }
-
-        const otp = emailService.generateOtp();
-        const html = emailService.getOtpHtml(otp);
-
-        const otpHash = bcrypt.hashSync(otp, 10);
-        await otpModel.deleteMany({ email });
-        await otpModel.create({
-            email,
-            user: user._id,
-            otpHash
-        });
-
-        await sendEmail(email, 'OTP Verification', `Your OTP Code is ${otp}`, html);
-
-        return res.status(200).json({ message: 'Verification email resent successfully' });
-    } catch (error) {
-        console.error("Resend Verification Error:", error);
-        res.status(500).json({ message: 'Internal server error during resending verification email', error: error.message });
-    }
-}
-
-module.exports = { userRegister, verifyEmail, userLogin, logoutUser, resendVerificationEmail }
+module.exports = { userRegister, userLogin, logoutUser }

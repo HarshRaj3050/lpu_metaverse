@@ -48,13 +48,8 @@ const Signup = () => {
             });
 
             console.log(res.data);
-
-            // Store email so VerifyEmail page can read it
-            localStorage.setItem('pendingVerificationEmail', formData.email);
-
             setFormData({ username: '', email: '', password: '' });
-
-            navigate('/verify-email');
+            navigate('/login');
 
         } catch (error) {
             if (error.response) {
